@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crop Advisory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0fdf4;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      background-color: #2e7d32;
+      padding: 12px 0;
+      text-align: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #1b5e20;
+    }
+
+    label, select, button {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    select, button, textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2e7d32;
+    }
+
+    .advisory {
+      margin-top: 30px;
+    }
+
+    .crop-card {
+      display: flex;
+      align-items: center;
+      background-color: #e8f5e9;
+      margin-bottom: 15px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .crop-card img {
+      width: 80px;
+      height: 60px;
+      margin-right: 15px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .tips {
+      margin-top: 30px;
+    }
+
+    .tips ul {
+      padding-left: 20px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    @media (max-width: 600px) {
+      .crop-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .crop-card img {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Top Navigation Bar -->
+  <div class="navbar">
+    <a href="login.html">Login</a>
+    <a href="home2.html">Home</a>
+    <a href="about2.html">Aout Us</a>
+  </div>
+
+  <div class="container">
+    <h1>🌿 Crop Advisory</h1>
+
+    <form>
+      <label>Soil Type:</label>
+      <select>
+        <option>-- Select --</option>
+        <option>Clay</option>
+        <option>Loamy</option>
+        <option>Sandy</option>
+        <option>Black</option>
+      </select>
+
+      <label>Season:</label>
+      <select>
+        <option>-- Select --</option>
+        <option>Kharif</option>
+        <option>Rabi</option>
+        <option>Summer</option>
+      </select>
+
+      <label>Region:</label>
+      <select>
+        <option>-- Select --</option>
+        <option>North India</option>
+        <option>South India</option>
+        <option>East India</option>
+        <option>West India</option>
+      </select>
+
+      <button type="submit">Get Advisory</button>
+    </form>
+
+    <div class="advisory">
+      <h2>Recommended Crops:</h2>
+
+      <div class="crop-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.gZ5Na8UpF6uTdN-GTLfHNAHaEK?pid=Api&P=0&h=180" alt="Wheat">
+        <div>
+          <strong>Wheat</strong><br/>
+          Best for Rabi season in North & West India.
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://media.istockphoto.com/photos/ripe-rice-in-the-field-of-farmland-picture-id622925154?k=20&m=622925154&s=612x612&w=0&h=hLtkpC3VdXeqWhblSowvPRu4XgsCwFW6JQM-Px2KzbY=" alt="Rice">
+        <div>
+          <strong>Rice</strong><br/>
+          Suitable for Kharif season in clay soil.
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.fa-p1PxsJHzDms8MOZqmiAHaD4?pid=Api&P=0&h=180" alt="Maize crop">
+        <div>
+          <strong>Maize</strong><br/>
+          Grows well in loamy soil during Kharif.
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.EmQOUoVo2ukL-ex20wGSzQHaE8?pid=Api&P=0&h=180" alt="Cotton crop">
+        <div>
+          <strong>Cotton</strong><br/>
+          Ideal for black soil in Western India.
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.I-EdfpR2g-auNhAMw-gtpAHaFe?pid=Api&P=0&h=180" alt="Bajra crop">
+        <div>
+          <strong>Bajra</strong><br/>
+          Grows in sandy soil, drought resistant crop.
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.Vo4aKR2eGDElmI-PwbODsgHaIc?pid=Api&P=0&h=180" alt="Groundnut crop">
+        <div>
+          <strong>Groundnut</strong><br/>
+          Suited for light sandy loam soil, Kharif season.
+        </div>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h2>🌾 Seasonal Tips:</h2>
+      <ul>
+        <li>Use certified seeds for better yield.</li>
+        <li>Ensure proper soil testing before sowing.</li>
+        <li>Water crops early morning or evening to save moisture.</li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

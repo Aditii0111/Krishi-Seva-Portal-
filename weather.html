@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Krishi Bandhu – Unified Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    html, body {
+      height: 100%;
+      background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .loading {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: hideLoader 3s ease-in-out forwards;
+      animation-delay: 2s;
+    }
+
+    @keyframes hideLoader {
+      0% { opacity: 1; visibility: visible; }
+      90% { opacity: 0; visibility: hidden; }
+      100% { display: none; }
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #ccc;
+      border-top: 6px solid #4caf50;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-100vh); }
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-animation::before,
+    .bg-animation::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c8e6c9;
+      animation: float 10s infinite linear alternate;
+      opacity: 0.5;
+    }
+
+    .bg-animation::after {
+      width: 12px;
+      height: 12px;
+      left: 80%;
+      top: 10%;
+      animation-duration: 14s;
+    }
+
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Background Animation -->
+  <div class="bg-animation"></div>
+
+  <!-- Header -->
+  <header class="bg-green-600 text-white text-center py-6">
+    <h1 class="text-3xl font-bold">🌾 Krishi Bandhu – Unified Portal</h1>
+    <p class="text-lg mt-1">Your Digital Agriculture Assistant</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-green-700 text-white flex justify-center gap-6 py-3 text-sm font-semibold">
+    <a href="login.html">Login</a>
+    <a href="home2.html">Home</a>
+    <a href="about2.html">Aout Us</a>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="px-6 pb-10">
+    <h2 class="text-2xl font-bold text-green-700 text-center mb-6">🌦️ Weather Updates</h2>
+    <div class="flex flex-wrap justify-center gap-6">
+      <div class="bg-white border border-green-200 rounded-lg shadow-md p-4 w-80">
+        <h3 class="text-xl font-semibold text-green-700">📍 Kanpur, Uttar Pradesh</h3>
+        <p>Today: 34°C | ☀️ Sunny</p>
+        <p>Tomorrow: 31°C | ⛅ Partly Cloudy</p>
+        <p>Rain Alert: No rain expected this week.</p>
+      </div>
+      <div class="bg-white border border-green-200 rounded-lg shadow-md p-4 w-80">
+        <h3 class="text-xl font-semibold text-green-700">📍 Lucknow, Uttar Pradesh</h3>
+        <p>Today: 32°C | 🌤️ Clear</p>
+        <p>Tomorrow: 30°C | 🌧️ Light Showers</p>
+        <p>Rain Alert: Moderate rain expected in 2 days.</p>
+      </div>
+      <div class="bg-white border border-green-200 rounded-lg shadow-md p-4 w-80">
+        <h3 class="text-xl font-semibold text-green-700">📍 Varanasi, Uttar Pradesh</h3>
+        <p>Today: 35°C | ☀️ Hot & Dry</p>
+        <p>Tomorrow: 33°C | ☁️ Cloudy</p>
+        <p>Rain Alert: No rain in the next 3 days.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 bg-gray-200 text-sm">
+    📍 Krishi Bandhu | Helpline: 1800-XXX-XXXX | Email: support@krishibandhu.org
+  </footer>
+
+</body>
+</html>

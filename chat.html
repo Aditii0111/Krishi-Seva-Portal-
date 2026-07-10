@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Krishi Bandhu – Unified Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+      overflow-x: hidden;
+    }
+    .loading {
+      position: fixed;
+      width: 100vw;
+      height: 100vh;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      animation: hideLoader 3s ease-in-out forwards;
+      animation-delay: 2s;
+    }
+    @keyframes hideLoader {
+      0% { opacity: 1; visibility: visible; }
+      90% { opacity: 0; visibility: hidden; }
+      100% { display: none; }
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid #ccc;
+      border-top: 6px solid #4caf50;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .status-indicator {
+      width: 12px;
+      height: 12px;
+      background-color: #4caf50;
+      border-radius: 50%;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: red;
+      color: white;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 50%;
+    }
+    .icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #a5d6a7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 20px;
+      font-size: 40px;
+      color: white;
+      position: relative;
+    }
+    .mandi::before { content: "₹"; }
+    .weather::before { content: "☁️"; }
+    .advisory::before { content: "🌿"; }
+    .chat::before { content: "💬"; }
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .bg-animation::before,
+    .bg-animation::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #c8e6c9;
+      animation: float 10s infinite linear alternate;
+      opacity: 0.5;
+    }
+    .bg-animation::after {
+      width: 12px;
+      height: 12px;
+      left: 80%;
+      top: 10%;
+      animation-duration: 14s;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-100vh); }
+    }
+    @media (max-width: 768px) {
+      .dashboard {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Background Animation -->
+  <div class="bg-animation"></div>
+
+  <!-- Header -->
+  <header class="bg-green-600 text-white text-center py-6">
+    <h1 class="text-3xl font-bold">🌾 Krishi Bandhu – Unified Portal</h1>
+    <p class="text-lg mt-1">Your Digital Agriculture Assistant</p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="bg-green-700 text-white flex justify-center gap-6 py-3 text-sm font-semibold">
+    <a href="login.html">Login</a>
+    <a href="home2.html">Home</a>
+    <a href="about2.html">Aout Us</a>
+  </nav>
+  <!-- Chat Section -->
+  <section id="chat" class="bg-white rounded-xl shadow-md mx-auto max-w-3xl mb-12">
+    <div class="bg-cover bg-center py-16 px-4 flex flex-col items-center text-center"
+      style="background-image: url('https://images.unsplash.com/photo-1570968915860-54d5c59e7f74?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');">
+      <h2 class="text-3xl font-semibold drop-shadow-md text-black">Welcome to Krishi Bandhu Chat</h2>
+      <p class="mt-2 text-lg max-w-xl drop-shadow-md text-black">
+        Talk to agricultural experts, get support, and solve your farming problems in your local language.
+      </p>
+    </div>
+
+    <div class="p-4 bg-green-50 space-y-3 h-96 overflow-y-auto">
+      <div class="bg-white text-left p-3 rounded-xl shadow-sm max-w-[75%]">🙏 Namaste! Kaise madad kar sakte hain aaj?</div>
+      <div class="bg-green-200 text-right p-3 rounded-xl shadow-sm max-w-[75%] self-end ml-auto">Gehu kab boya jaaye?</div>
+      <div class="bg-white text-left p-3 rounded-xl shadow-sm max-w-[75%]">🌾 Gehu ke liye November ka samay sahi hai.</div>
+      <div class="bg-green-200 text-right p-3 rounded-xl shadow-sm max-w-[75%] self-end ml-auto">Dhanyavaad!</div>
+      <div class="bg-white text-left p-3 rounded-xl shadow-sm max-w-[75%]">😊 Aapka swagat hai! Aur kuch poochhna chahenge?</div>
+    </div>
+
+    <form class="flex border-t border-gray-300">
+      <input type="text" placeholder="Apna sawaal yahaan likhein..." class="flex-1 p-3 text-black bg-white focus:outline-none" />
+      <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 bg-gray-200 text-sm">
+    📍 Krishi Bandhu | Helpline: 1800-XXX-XXXX | Email: support@krishibandhu.org
+  </footer>
+
+</body>
+</html>
